@@ -4,6 +4,7 @@ import com.microsoft.azure.functions.*;
 import com.microsoft.azure.functions.annotation.AuthorizationLevel;
 import com.microsoft.azure.functions.annotation.FunctionName;
 import com.microsoft.azure.functions.annotation.HttpTrigger;
+import com.ramos.repository.DatabasePool;
 
 import java.sql.*;
 import java.util.Optional;
@@ -31,7 +32,7 @@ public class SqlFunction {
             String url = System.getenv("SQL_URL");
             String sql = "SELECT TOP 1 greeting FROM Greetings WHERE name = ?";
 
-            try (Connection connection = DriverManager.getConnection(url);
+            try (Connection connection = DatabasePool.getDataSource().getConnection();
                  PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
                 preparedStatement.setString(1, name);
                 try (ResultSet resultSet = preparedStatement.executeQuery()) {
@@ -43,7 +44,7 @@ public class SqlFunction {
                 }
             }
 
-        } catch (SQLException e) {
+        } catch (Throwable e) {
             context.getLogger().severe("SQL Exception: " + e.getMessage());
             return request.createResponseBuilder(HttpStatus.INTERNAL_SERVER_ERROR)
                     .body("Database error: " + e.getMessage())

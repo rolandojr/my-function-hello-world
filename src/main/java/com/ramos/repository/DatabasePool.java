@@ -12,6 +12,8 @@ public class DatabasePool {
         if (dataSource == null) {
             HikariConfig config = new HikariConfig();
             config.setJdbcUrl(System.getenv("SQL_URL"));
+            config.setUsername(System.getenv("SQL_USERNAME"));
+            config.setPassword(System.getenv("SQL_PASSWORD"));
             config.setMaximumPoolSize(5);
             config.setMinimumIdle(1);
             config.setConnectionTimeout(10000);

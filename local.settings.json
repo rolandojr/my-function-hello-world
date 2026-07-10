@@ -3,6 +3,8 @@
   "Values": {
     "AzureWebJobsStorage": "UseDevelopmentStorage=true",
     "FUNCTIONS_WORKER_RUNTIME": "java",
-    "SQL_URL": "jdbc:sqlserver://localhost:1433;databaseName=example_db;user=sa;password=<YourStrong@Passw0rd>;encrypt=true;trustServerCertificate=true;"
+    "SQL_URL": "jdbc:sqlserver://myfreesqldbservery.database.windows.net:1433;databaseName=example_db;encrypt=true;trustServerCertificate=true;",
+    "SQL_USERNAME": "rolando",
+    "SQL_PASSWORD": "patosHOME3#"
   }
 }

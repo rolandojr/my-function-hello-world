@@ -12,12 +12,13 @@ public class BlobFunction {
             @BlobTrigger(
                     name = "file",
                     path = "mycontainer/{name}",
-                    connection = "AzureWebJobsStorage") String content,
+                    dataType = "binary",
+                    connection = "AzureWebJobsStorage") byte[] content,
             @BindingName("name") final String name,
             final ExecutionContext context) {
 
         context.getLogger().info("Archivo detectado: " + name);
-        context.getLogger().info("Contenido: " + content);
+        context.getLogger().info("Contenido: " + new String(content));
     }
 
 }

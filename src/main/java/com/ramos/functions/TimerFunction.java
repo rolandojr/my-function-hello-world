@@ -6,13 +6,13 @@ import com.microsoft.azure.functions.annotation.TimerTrigger;
 
 public class TimerFunction {
 
-    @FunctionName("TimerTrigger")
-    public void run(
-            @TimerTrigger(
-                    name = "timerInfo",
-                    schedule = "0 */1 * * * *")
-            String timerInfo,
-            final ExecutionContext context) {
-        System.out.println("Timer trigger function executed every 1 minute: " + timerInfo);
-    }
+//    @FunctionName("TimerTrigger")
+//    public void run(
+//            @TimerTrigger(
+//                    name = "timerInfo",
+//                    schedule = "0 */1 * * * *")
+//            String timerInfo,
+//            final ExecutionContext context) {
+//        context.getLogger().info("Timer trigger function executed every 1 minute: " + timerInfo);
+//    }
 }
